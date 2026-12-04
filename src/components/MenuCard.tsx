@@ -1,33 +1,66 @@
-import {View, Text, StyleSheet } from 'react-native';
+
+import {View, Text, StyleSheet, Pressable} from 'react-native';
+
 type MenuCardProps = {
-    name:string;
-    price:number;
-    details?: string
+  name: string;
+  price: number;
+  details?: string;
+  onAdd: () => void;
+};
+
+export default function MenuCard({
+  name,
+  price,
+  details = "No details yet",
+  onAdd
+}: MenuCardProps) {
+
+  return (
+    <View style={styles.card}>
+      <Text style={styles.name}>{name}</Text>
+
+      <Text style={styles.price}>Rs. {price}</Text>
+
+      <Text style={styles.details}>{details}</Text>
+
+      <Pressable style={styles.button} onPress={onAdd}>
+        <Text style={styles.buttonText}>Add to order</Text>
+      </Pressable>
+    </View>
+  );
 }
-export default function MenuCard({name,price,details = "No details yet"}:MenuCardProps){
-    return(
-        <View style = {styles.container}>
-            <Text style = {styles.name}>{name}</Text>
-            <Text style = {styles.price}>Rs. {price}</Text>
-            <Text style = {styles.details}>{details}</Text>
-            
-        </View>
-    )
-}
+
 const styles = StyleSheet.create({
-    container: {
-        padding: 10,
-        marginBottom: 10,
-        borderWidth: 1,
-    },
-    name: {
-        fontSize: 18,
-        fontWeight: 'bold',
-    },
-    price: {
-        fontSize: 16
-    },
-    details: {
-        fontSize: 14
-    },
-})
+
+  card: {
+    
+    borderWidth: 1,
+    padding: 10,
+    marginBottom: 10,
+  },
+
+  name: {
+    fontWeight: 'bold',
+    fontSize: 18,
+  },
+
+  price: {
+    fontSize: 16,
+  },
+
+  details: {
+    fontSize: 14,
+  },
+
+  button: {
+    backgroundColor: 'lightblue',
+    padding: 10,
+    marginTop: 8,
+  },
+
+  buttonText: {
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+
+});
