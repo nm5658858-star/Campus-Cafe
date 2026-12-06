@@ -7,12 +7,7 @@ type MenuCardProps = {
   onPress: () => void;
 };
 
-export default function MenuCard({
-  name,
-  price,
-  details = "No details yet",
-  onPress
-}: MenuCardProps) {
+export default function MenuCard({name,price,details = "No details yet",onPress}: MenuCardProps) {
   return (
     <Pressable style={styles.card} onPress={onPress}>
       <Text style={styles.name}>{name}</Text>
